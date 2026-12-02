@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>I tuoi rituali Cozy - bozza Mensola</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Belleza&family=Montserrat:ital,wght@0,400;0,500;0,600;1,400&display=swap">
+<style>
+/* Bozza 2 - LA MENSOLA: dentro la stanza dei video. Il muro terracotta rosato fa da fondo,
+   ogni rituale e' un oggetto appoggiato su una mensola di legno, in fondo il tavolo chiaro. Nessun movimento. */
+:root{
+  --muro:#9a4b40;        /* muro terracotta illuminato dalla luce rosata */
+  --muro-ombra:#7d3c36;
+  --legno:#6a412c;
+  --legno-chiaro:#8e5c3f;
+  --tavolo:#eed9cf;      /* il tavolo chiaro su cui sta la candela */
+  --carta:#f8ebe2;
+  --inchiostro:#3d2420;
+  --rosa:#a8503f;
+  --titoli:'Belleza',Georgia,serif;
+  --testi:'Montserrat',Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--muro-ombra);color:var(--inchiostro);font:400 18px/1.7 var(--testi);-webkit-text-size-adjust:100%}
+h1,h2{margin:0;font-family:var(--titoli);font-weight:400;text-transform:uppercase;letter-spacing:.06em;line-height:1.1}
+p{margin:0}
+/* Il muro: luce che arriva dall'alto a destra, come nei video, e intonaco appena granuloso */
+.muro{position:relative;overflow:hidden;
+  background:
+    radial-gradient(70% 40% at 92% 2%,rgba(244,170,150,.42),transparent 60%),
+    radial-gradient(70% 40% at 0% 55%,rgba(125,60,54,.55),transparent 70%),
+    repeating-radial-gradient(circle at 30% 30%,rgba(255,255,255,.025) 0 1px,transparent 1px 3px),
+    linear-gradient(180deg,#9e4d42 0%,var(--muro) 40%,var(--muro-ombra) 100%)}
+.contenitore{max-width:620px;margin:0 auto;padding:0 20px}
+
+.testata{padding:30px 0 0;display:flex;justify-content:space-between;align-items:center}
+.logo{width:72px;height:auto;opacity:.9}
+.apertura{padding:46px 0 34px;color:#fbefe7}
+h1{font-size:clamp(40px,12.5vw,68px);max-width:7em}
+.invito{margin-top:18px;max-width:19em;font-size:18px;color:#f6ddd2}
+
+/* La mensola: listello di legno con spessore e ombra sul muro */
+.mensola{position:relative;height:18px;margin:0 -8px;border-radius:2px;
+  background:linear-gradient(180deg,var(--legno-chiaro) 0 4px,var(--legno) 4px 100%);
+  box-shadow:0 14px 18px -6px rgba(50,20,15,.55)}
+.mensola::before,.mensola::after{content:"";position:absolute;top:100%;width:10px;height:26px;background:linear-gradient(90deg,#4f2f20,var(--legno));border-radius:0 0 3px 3px}
+.mensola::before{left:28px}.mensola::after{right:28px}
+
+/* Il video di introduzione: come uno schermo appoggiato sulla mensola, grande */
+.intro{padding:0 0 56px}
+.oggetto{position:relative;background:var(--carta);border-radius:4px 4px 0 0;padding:12px 12px 16px;box-shadow:0 -2px 0 rgba(255,255,255,.25) inset}
+.video{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;background:#5a2c26;border-radius:2px}
+.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.didascalia{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-top:12px}
+.didascalia h2{font-size:clamp(22px,6.4vw,30px);color:var(--inchiostro)}
+.minuti{flex:none;font:600 14px/1.2 var(--testi);letter-spacing:.08em;color:var(--rosa);white-space:nowrap}
+
+/* I rituali: tre oggetti su tre mensole, sfalsati a destra e a sinistra come sui ripiani dei video */
+.rituale{padding:0 0 60px}
+.rituale .oggetto{width:92%}
+.rituale.destra .oggetto{margin-left:auto}
+/* Etichetta appesa: il numero del rituale come la targhetta di un barattolo */
+.targhetta{position:absolute;top:-16px;left:18px;padding:5px 12px;background:var(--legno);color:#f6e2d4;border-radius:2px;
+  font:600 13px/1.2 var(--testi);letter-spacing:.14em;text-transform:uppercase;box-shadow:0 4px 8px rgba(50,20,15,.35)}
+.rituale.destra .targhetta{left:auto;right:18px}
+.oggetto.con-targhetta{padding-top:22px}
+
+/* Il tavolo chiaro in fondo: qui la Beauty Expert */
+.tavolo{position:relative;background:linear-gradient(180deg,#f4e4db,var(--tavolo));padding:42px 0 60px;box-shadow:0 -10px 30px rgba(50,20,15,.25)}
+.tavolo::before{content:"";position:absolute;left:0;right:0;top:0;height:6px;background:linear-gradient(180deg,#fff7f1,transparent)}
+.tavolo p{max-width:20em;margin-bottom:22px;color:var(--inchiostro)}
+.bottone{display:flex;align-items:center;justify-content:center;width:100%;min-height:58px;padding:14px 20px;border-radius:6px;background:var(--rosa);color:#fff;
+  text-decoration:none;font:600 17px/1.3 var(--testi);letter-spacing:.03em;box-shadow:0 8px 18px -8px rgba(125,60,54,.7);transition:background .3s ease}
+.bottone:hover,.bottone:focus-visible{background:#8f4133}
+.bottone:focus-visible{outline:2px solid var(--inchiostro);outline-offset:3px}
+.video .play{position:absolute;inset:0;width:100%;height:100%;border:0;cursor:pointer;background:radial-gradient(70% 90% at 80% 10%,rgba(244,170,150,.5),transparent 60%),linear-gradient(170deg,#b0594c,#6f342e)}
+.video .play::after{content:"";position:absolute;left:50%;top:50%;width:62px;height:62px;transform:translate(-50%,-50%);border-radius:50%;background:var(--carta) url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27%3E%3Cpath d=%27M9 7l8 5-8 5z%27 fill=%27%23a8503f%27/%3E%3C/svg%3E") center/28px no-repeat;box-shadow:0 6px 14px rgba(50,20,15,.4)}
+.video .play:focus-visible{outline:2px solid var(--carta);outline-offset:-4px}
+</style>
+</head>
+<body>
+<main>
+  <div class="muro">
+    <div class="contenitore">
+      <header class="testata"><img class="logo" src="logo/logo-bianco.svg" alt="bSoul"></header>
+      <section class="apertura">
+        <h1>I tuoi rituali Cozy</h1>
+        <p class="invito">Accendi la candela, mettiti comoda: questo momento è tutto per te.</p>
+      </section>
+
+      <section class="intro">
+        <div class="oggetto">
+          <div class="video" data-video="ohmG1lJ3fMU" data-titolo="I rituali Cozy di bSoul"><button class="play" type="button" aria-label="Guarda: I rituali Cozy di bSoul"></button></div>
+          <div class="didascalia"><h2>Per cominciare</h2><span class="minuti">2 minuti e mezzo</span></div>
+        </div>
+        <div class="mensola"></div>
+      </section>
+
+      <section class="rituale">
+        <div class="oggetto con-targhetta">
+          <span class="targhetta">Primo rituale</span>
+          <div class="video" data-video="_c1haSMvpyo" data-titolo="Il rituale drenaggio"><button class="play" type="button" aria-label="Guarda: Il rituale drenaggio"></button></div>
+          <div class="didascalia"><h2>Il rituale drenaggio</h2><span class="minuti">9 minuti</span></div>
+        </div>
+        <div class="mensola"></div>
+      </section>
+
+      <section class="rituale destra">
+        <div class="oggetto con-targhetta">
+          <span class="targhetta">Secondo rituale</span>
+          <div class="video" data-video="jqsH5mWgjEw" data-titolo="Il rituale tonificante"><button class="play" type="button" aria-label="Guarda: Il rituale tonificante"></button></div>
+          <div class="didascalia"><h2>Il rituale tonificante</h2><span class="minuti">8 minuti</span></div>
+        </div>
+        <div class="mensola"></div>
+      </section>
+
+      <section class="rituale">
+        <div class="oggetto con-targhetta">
+          <span class="targhetta">Terzo rituale</span>
+          <div class="video" data-video="5n5AuyjOkUE" data-titolo="Il rituale relax"><button class="play" type="button" aria-label="Guarda: Il rituale relax"></button></div>
+          <div class="didascalia"><h2>Il rituale relax</h2><span class="minuti">10 minuti</span></div>
+        </div>
+        <div class="mensola"></div>
+      </section>
+    </div>
+  </div>
+
+  <section class="tavolo">
+    <div class="contenitore">
+      <p>Hai una domanda sui rituali o sui tuoi prodotti?</p>
+      <a class="bottone" href="https://api.whatsapp.com/send/?phone=393273144258" target="_blank" rel="noopener">Scrivi alla tua Beauty Expert</a>
+    </div>
+  </section>
+</main>
+<script>
+/* Video: nella bozza il riquadro mostra un fondo nei colori della pagina invece della copertina YouTube (che e' ancora quella del Natale 2025).
+   Al tocco si carica il lettore YouTube vero (iframe responsivo 16:9). Aperta come file dal Mac YouTube rifiuta il lettore (errore 153): in quel caso si apre il video su YouTube. */
+document.querySelectorAll('.video[data-video]').forEach(function(box){
+  box.querySelector('button').addEventListener('click',function(){
+    var id=box.getAttribute('data-video');
+    if(location.protocol==='file:'){window.open('https://www.youtube.com/watch?v='+id,'_blank','noopener');return;}
+    box.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+id+'?rel=0&autoplay=1" title="'+box.getAttribute('data-titolo')+'" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe>';
+  });
+});
+</script>
+</body>
+</html>

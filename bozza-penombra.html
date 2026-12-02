@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>I tuoi rituali Cozy - bozza Penombra</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Belleza&family=Montserrat:ital,wght@0,400;0,500;0,600;1,400&display=swap">
+<style>
+/* Bozza 1 - PENOMBRA: la stanza buia, una sola fonte di luce calda. Pagina scura, tutto centrato, si scende come in un corridoio verso la luce. */
+:root{
+  --notte:#1d1312;      /* penombra della stanza */
+  --muro:#3a2220;       /* muro in ombra */
+  --rosa-luce:#e3907f;  /* la luce rosso rosata dei video */
+  --terracotta:#b9614f;
+  --cera:#f6e7da;       /* testo: il bianco caldo della cera */
+  --cera-spenta:#cfb2a4;
+  --titoli:'Belleza',Georgia,serif;
+  --testi:'Montserrat',Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--notte);color:var(--cera);font:400 18px/1.7 var(--testi);-webkit-text-size-adjust:100%}
+h1,h2{margin:0;font-family:var(--titoli);font-weight:400;text-transform:uppercase;letter-spacing:.08em;line-height:1.15}
+p{margin:0}
+.pagina{position:relative;overflow:hidden;
+  background:
+    radial-gradient(120% 60% at 50% 0%,rgba(185,97,79,.45),transparent 60%),
+    radial-gradient(90% 40% at 50% 100%,rgba(185,97,79,.22),transparent 70%),
+    linear-gradient(180deg,#2c1a18 0%,var(--notte) 35%,var(--notte) 75%,#261816 100%)}
+.colonna{max-width:640px;margin:0 auto;padding:0 20px;text-align:center}
+
+/* Apertura: la fiamma */
+.apertura{padding-top:44px;padding-bottom:36px}
+.logo{display:block;width:74px;height:auto;margin:0 auto 46px;opacity:.75}
+.fiamma{position:relative;width:120px;height:150px;margin:0 auto 26px}
+.fiamma .alone{position:absolute;left:50%;top:40%;width:260px;height:260px;transform:translate(-50%,-50%);border-radius:50%;
+  background:radial-gradient(circle,rgba(243,170,130,.38) 0%,rgba(227,144,127,.14) 38%,transparent 68%);animation:respiro 7s ease-in-out infinite}
+.fiamma .lingua{position:absolute;left:50%;top:28px;width:22px;height:46px;transform:translateX(-50%);border-radius:50% 50% 50% 50%/62% 62% 38% 38%;
+  background:radial-gradient(ellipse at 50% 75%,#fff6e6 0%,#ffd9a6 35%,#f09a6e 70%,rgba(227,120,95,0) 100%);filter:blur(.4px)}
+.fiamma .stoppino{position:absolute;left:50%;top:72px;width:2px;height:8px;transform:translateX(-50%);background:#2a1a14}
+.fiamma .candela{position:absolute;left:50%;top:80px;width:64px;height:62px;transform:translateX(-50%);border-radius:6px 6px 4px 4px;
+  background:linear-gradient(90deg,#d9bfae,#f4e3d4 45%,#e6cdbb 75%,#c4a693)}
+@keyframes respiro{0%,100%{opacity:.75}50%{opacity:1}}
+@media (prefers-reduced-motion:reduce){.fiamma .alone{animation:none}}
+
+h1{font-size:clamp(34px,10vw,56px);color:var(--cera)}
+.invito{margin:20px auto 0;max-width:22em;color:var(--cera-spenta);font-style:italic}
+
+.etichetta{display:block;margin:0 0 14px;font:600 13px/1.3 var(--testi);letter-spacing:.22em;text-transform:uppercase;color:var(--rosa-luce)}
+.durata{display:block;margin-top:8px;font:500 15px/1.3 var(--testi);letter-spacing:.06em;color:var(--cera-spenta)}
+
+/* Video: nessuna cornice, solo un alone di luce sotto */
+.video{position:relative;width:100%;aspect-ratio:16/9;border-radius:6px;overflow:hidden;background:#2b1b19;
+  box-shadow:0 0 0 1px rgba(227,144,127,.18),0 24px 60px -18px rgba(227,120,95,.45)}
+.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+
+.intro{padding-top:20px;padding-bottom:10px}
+/* Separatore: un filo di luce che si accende al centro */
+.filo{width:1px;height:76px;margin:0 auto;background:linear-gradient(180deg,transparent,rgba(227,144,127,.7),transparent)}
+
+.rituale{padding-top:10px}
+.rituale h2{font-size:clamp(26px,7.6vw,38px);margin-bottom:6px}
+.rituale .video{margin-top:20px}
+
+.contatto{padding-top:20px;padding-bottom:72px}
+.contatto p{color:var(--cera-spenta);margin:0 auto 22px;max-width:20em}
+.bottone{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:14px 28px;border-radius:999px;
+  border:1px solid var(--rosa-luce);color:var(--cera);text-decoration:none;font:600 16px/1.3 var(--testi);letter-spacing:.04em;
+  background:rgba(227,144,127,.12);transition:background .3s ease}
+.bottone:hover,.bottone:focus-visible{background:rgba(227,144,127,.28)}
+.bottone:focus-visible{outline:2px solid var(--cera);outline-offset:3px}
+.video .play{position:absolute;inset:0;width:100%;height:100%;border:0;cursor:pointer;background:radial-gradient(60% 80% at 50% 60%,rgba(227,144,127,.35),transparent 70%),linear-gradient(160deg,#4a2a26,#221514)}
+.video .play::after{content:"";position:absolute;left:50%;top:50%;width:64px;height:64px;transform:translate(-50%,-50%);border-radius:50%;border:1px solid rgba(246,231,218,.7);background:rgba(29,19,18,.35) url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27%3E%3Cpath d=%27M9 7l8 5-8 5z%27 fill=%27%23f6e7da%27/%3E%3C/svg%3E") center/28px no-repeat}
+.video .play:focus-visible{outline:2px solid var(--cera);outline-offset:-4px}
+</style>
+</head>
+<body>
+<main class="pagina">
+  <section class="apertura colonna">
+    <img class="logo" src="logo/logo-beige.svg" alt="bSoul">
+    <div class="fiamma" aria-hidden="true"><span class="alone"></span><span class="lingua"></span><span class="stoppino"></span><span class="candela"></span></div>
+    <h1>I tuoi rituali Cozy</h1>
+    <p class="invito">Accendi la candela, mettiti comoda: questo momento è tutto per te.</p>
+  </section>
+
+  <section class="intro colonna">
+    <span class="etichetta">Per cominciare</span>
+    <div class="video" data-video="ohmG1lJ3fMU" data-titolo="I rituali Cozy di bSoul"><button class="play" type="button" aria-label="Guarda: I rituali Cozy di bSoul"></button></div>
+    <span class="durata">2 minuti e mezzo</span>
+  </section>
+
+  <div class="filo"></div>
+
+  <section class="rituale colonna">
+    <h2>Il rituale drenaggio</h2>
+    <span class="durata">9 minuti</span>
+    <div class="video" data-video="_c1haSMvpyo" data-titolo="Il rituale drenaggio"><button class="play" type="button" aria-label="Guarda: Il rituale drenaggio"></button></div>
+  </section>
+
+  <div class="filo"></div>
+
+  <section class="rituale colonna">
+    <h2>Il rituale tonificante</h2>
+    <span class="durata">8 minuti</span>
+    <div class="video" data-video="jqsH5mWgjEw" data-titolo="Il rituale tonificante"><button class="play" type="button" aria-label="Guarda: Il rituale tonificante"></button></div>
+  </section>
+
+  <div class="filo"></div>
+
+  <section class="rituale colonna">
+    <h2>Il rituale relax</h2>
+    <span class="durata">10 minuti</span>
+    <div class="video" data-video="5n5AuyjOkUE" data-titolo="Il rituale relax"><button class="play" type="button" aria-label="Guarda: Il rituale relax"></button></div>
+  </section>
+
+  <div class="filo"></div>
+
+  <section class="contatto colonna">
+    <p>Hai una domanda sui rituali o sui tuoi prodotti?</p>
+    <a class="bottone" href="https://api.whatsapp.com/send/?phone=393273144258" target="_blank" rel="noopener">Scrivi alla tua Beauty Expert</a>
+  </section>
+</main>
+<script>
+/* Video: nella bozza il riquadro mostra un fondo nei colori della pagina invece della copertina YouTube (che e' ancora quella del Natale 2025).
+   Al tocco si carica il lettore YouTube vero (iframe responsivo 16:9). Aperta come file dal Mac YouTube rifiuta il lettore (errore 153): in quel caso si apre il video su YouTube. */
+document.querySelectorAll('.video[data-video]').forEach(function(box){
+  box.querySelector('button').addEventListener('click',function(){
+    var id=box.getAttribute('data-video');
+    if(location.protocol==='file:'){window.open('https://www.youtube.com/watch?v='+id,'_blank','noopener');return;}
+    box.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+id+'?rel=0&autoplay=1" title="'+box.getAttribute('data-titolo')+'" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe>';
+  });
+});
+</script>
+</body>
+</html>

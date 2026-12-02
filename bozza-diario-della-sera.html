@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>I tuoi rituali Cozy - bozza Diario della sera</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Belleza&family=Montserrat:ital,wght@0,400;0,500;0,600;1,400&display=swap">
+<style>
+/* Bozza 3 - DIARIO DELLA SERA: la luce rosata dei video vista da vicino, su carta chiara.
+   Pagina chiara e ordinata come un quaderno: in alto si sceglie il rituale di stasera, poi una linea
+   verticale (lo stoppino) unisce i passi della serata. Il tempo di ogni rituale e' il numero grande. */
+:root{
+  --carta:#f7ebe5;       /* carta rosata, come il muro dei video alla luce del giorno */
+  --carta-viva:#fdf6f2;
+  --cipria:#ecd0c6;
+  --terracotta:#a8503f;  /* accento: testo e numeri */
+  --rosa-luce:#d9796a;
+  --inchiostro:#3a2321;
+  --inchiostro-tenue:#6e4c45;
+  --titoli:'Belleza',Georgia,serif;
+  --testi:'Montserrat',Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{background:var(--carta);color:var(--inchiostro);font:400 18px/1.7 var(--testi);-webkit-text-size-adjust:100%}
+h1,h2{margin:0;font-family:var(--titoli);font-weight:400;text-transform:uppercase;letter-spacing:.06em;line-height:1.15}
+p{margin:0}
+.contenitore{max-width:600px;margin:0 auto;padding:0 20px}
+
+/* Apertura: chiara, con un riflesso di luce rosata in alto a sinistra */
+.apertura{position:relative;padding:28px 0 30px;
+  background:radial-gradient(80% 70% at 0% 0%,rgba(217,121,106,.32),transparent 65%),radial-gradient(60% 50% at 100% 30%,rgba(236,208,198,.8),transparent 70%),var(--carta)}
+.logo{display:block;width:70px;height:auto;margin-bottom:44px}
+.sopratitolo{font:500 15px/1.3 var(--testi);letter-spacing:.18em;text-transform:uppercase;color:var(--terracotta);margin-bottom:12px}
+h1{font-size:clamp(36px,11vw,60px);color:var(--inchiostro);max-width:8em}
+.invito{margin-top:16px;max-width:21em;color:var(--inchiostro-tenue);font-style:italic}
+
+/* Scelta del rituale: tre pulsanti grandi che portano giu' al video */
+.scelta{margin-top:30px}
+.scelta-titolo{font:600 14px/1.3 var(--testi);letter-spacing:.12em;text-transform:uppercase;color:var(--inchiostro-tenue);margin-bottom:12px}
+.scelte{display:grid;gap:10px}
+.scelte a{display:flex;justify-content:space-between;align-items:center;min-height:58px;padding:12px 18px;border-radius:14px;
+  background:var(--carta-viva);border:1px solid var(--cipria);color:var(--inchiostro);text-decoration:none;font:500 17px/1.3 var(--testi);
+  transition:border-color .3s ease,background .3s ease}
+.scelte a span{font-weight:600;color:var(--terracotta);font-size:15px;white-space:nowrap}
+.scelte a:hover,.scelte a:focus-visible{border-color:var(--rosa-luce);background:#fff}
+.scelte a:focus-visible{outline:2px solid var(--terracotta);outline-offset:2px}
+
+/* La serata: linea verticale a sinistra con un punto per ogni passo */
+.serata{position:relative;padding:40px 0 20px}
+.passo{position:relative;padding:0 0 52px 34px;scroll-margin-top:16px}
+.passo::before{content:"";position:absolute;left:7px;top:14px;bottom:-14px;width:2px;background:linear-gradient(180deg,var(--rosa-luce),var(--cipria))}
+.passo:last-child::before{display:none}
+.passo::after{content:"";position:absolute;left:0;top:6px;width:16px;height:16px;border-radius:50%;background:var(--carta);border:2px solid var(--rosa-luce);box-shadow:0 0 0 5px rgba(217,121,106,.15)}
+.passo .tempo{display:flex;align-items:baseline;gap:8px;color:var(--terracotta)}
+.passo .tempo b{font:400 52px/1 var(--titoli)}
+.passo .tempo em{font:italic 500 16px/1.2 var(--testi)}
+.passo h2{font-size:clamp(24px,7vw,32px);margin:8px 0 16px;color:var(--inchiostro)}
+.video{position:relative;width:100%;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:var(--cipria);box-shadow:0 14px 30px -16px rgba(168,80,63,.55)}
+.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.passo.intro .tempo b{font-size:40px}
+
+/* Chiusura: il bottone pieno, l'unico colore deciso della pagina */
+.contatto{padding:36px 0 64px;border-top:1px solid var(--cipria);text-align:center}
+.contatto p{margin:0 auto 20px;max-width:20em;color:var(--inchiostro-tenue)}
+.bottone{display:flex;align-items:center;justify-content:center;width:100%;min-height:58px;padding:14px 20px;border-radius:999px;background:var(--terracotta);color:#fff;
+  text-decoration:none;font:600 17px/1.3 var(--testi);letter-spacing:.03em;transition:background .3s ease}
+.bottone:hover,.bottone:focus-visible{background:#8f4133}
+.bottone:focus-visible{outline:2px solid var(--inchiostro);outline-offset:3px}
+.video .play{position:absolute;inset:0;width:100%;height:100%;border:0;cursor:pointer;background:radial-gradient(70% 90% at 20% 20%,rgba(217,121,106,.55),transparent 65%),linear-gradient(160deg,#ecd0c6,#d9a596)}
+.video .play::after{content:"";position:absolute;left:50%;top:50%;width:62px;height:62px;transform:translate(-50%,-50%);border-radius:50%;background:var(--terracotta) url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27%3E%3Cpath d=%27M9 7l8 5-8 5z%27 fill=%27%23ffffff%27/%3E%3C/svg%3E") center/28px no-repeat}
+.video .play:focus-visible{outline:2px solid var(--inchiostro);outline-offset:-4px}
+</style>
+</head>
+<body>
+<main>
+  <header class="apertura">
+    <div class="contenitore">
+      <img class="logo" src="logo/logo-nero.svg" alt="bSoul">
+      <h1>I tuoi rituali Cozy</h1>
+      <p class="invito">Accendi la candela, mettiti comoda: questo momento è tutto per te.</p>
+      <nav class="scelta" aria-label="Scegli il rituale">
+        <p class="scelta-titolo">Scegli il rituale di stasera</p>
+        <div class="scelte">
+          <a href="#drenaggio">Il rituale drenaggio <span>9 minuti</span></a>
+          <a href="#tonificante">Il rituale tonificante <span>8 minuti</span></a>
+          <a href="#relax">Il rituale relax <span>10 minuti</span></a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <div class="contenitore">
+    <section class="serata">
+      <article class="passo intro" id="introduzione">
+        <div class="tempo"><b>2</b><em>minuti e mezzo</em></div>
+        <h2>Per cominciare</h2>
+        <div class="video" data-video="ohmG1lJ3fMU" data-titolo="I rituali Cozy di bSoul"><button class="play" type="button" aria-label="Guarda: I rituali Cozy di bSoul"></button></div>
+      </article>
+      <article class="passo" id="drenaggio">
+        <div class="tempo"><b>9</b><em>minuti</em></div>
+        <h2>Il rituale drenaggio</h2>
+        <div class="video" data-video="_c1haSMvpyo" data-titolo="Il rituale drenaggio"><button class="play" type="button" aria-label="Guarda: Il rituale drenaggio"></button></div>
+      </article>
+      <article class="passo" id="tonificante">
+        <div class="tempo"><b>8</b><em>minuti</em></div>
+        <h2>Il rituale tonificante</h2>
+        <div class="video" data-video="jqsH5mWgjEw" data-titolo="Il rituale tonificante"><button class="play" type="button" aria-label="Guarda: Il rituale tonificante"></button></div>
+      </article>
+      <article class="passo" id="relax">
+        <div class="tempo"><b>10</b><em>minuti</em></div>
+        <h2>Il rituale relax</h2>
+        <div class="video" data-video="5n5AuyjOkUE" data-titolo="Il rituale relax"><button class="play" type="button" aria-label="Guarda: Il rituale relax"></button></div>
+      </article>
+    </section>
+
+    <section class="contatto">
+      <p>Hai una domanda sui rituali o sui tuoi prodotti?</p>
+      <a class="bottone" href="https://api.whatsapp.com/send/?phone=393273144258" target="_blank" rel="noopener">Scrivi alla tua Beauty Expert</a>
+    </section>
+  </div>
+</main>
+<script>
+/* Video: nella bozza il riquadro mostra un fondo nei colori della pagina invece della copertina YouTube (che e' ancora quella del Natale 2025).
+   Al tocco si carica il lettore YouTube vero (iframe responsivo 16:9). Aperta come file dal Mac YouTube rifiuta il lettore (errore 153): in quel caso si apre il video su YouTube. */
+document.querySelectorAll('.video[data-video]').forEach(function(box){
+  box.querySelector('button').addEventListener('click',function(){
+    var id=box.getAttribute('data-video');
+    if(location.protocol==='file:'){window.open('https://www.youtube.com/watch?v='+id,'_blank','noopener');return;}
+    box.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+id+'?rel=0&autoplay=1" title="'+box.getAttribute('data-titolo')+'" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe>';
+  });
+});
+</script>
+</body>
+</html>
